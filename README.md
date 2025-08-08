@@ -18,22 +18,19 @@ A real-time chat server built with Node.js and Socket.io, featuring persistent m
 
 ## Installation
 1. Clone the repository:
-```bash
-git clone https://github.com/nruizcano/real-time-chat-server.git
-```
+    ```bash
+    git clone https://github.com/nruizcano/real-time-chat-server.git
+    ```
 2. Install dependencies:
-```bash
-npm install
-```
+    ```bash
+    npm install
+    ```
 3. Create a `.env` file in the root directory and add your libSQL URL and authentication token.
 4. Start the server:
-```bash
-npm start
-```
-5. Open the web client in your browser:
-```bash
-open http://localhost:3000
-```
+    ```bash
+    npm start
+    ```
+5. Open the web client in your browser at `http://localhost:3000`.
 
 ## Usage
 - When accessing the app, you'll be prompted to enter a username.
