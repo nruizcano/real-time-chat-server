@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nerea's Real-Time Chat Server</title>
+    <script type="module">
+      import { io } from "https://cdn.socket.io/4.6.1/socket.io.esm.min.js";
+
+      const getUsername = () => {
+        const user = localStorage.getItem("username");
+        if (user) {
+          return user;
+        }
+
+        const username = prompt("Enter your username");
+        localStorage.setItem("username", username);
+        return username;
+      };
+
+      const username = getUsername();
+
+      const socket = io({
+        auth: {
+          username,
+          serverOffset: 0,
+        },
+      });
+
+      const form = document.getElementById("form");
+      const input = document.getElementById("input");
+      const messages = document.getElementById("messages");
+
+      socket.on(
+        "message sent",
+        (id, msg, username, created_at, serverOffset) => {
+          const isSelf = username === socket.auth.username;
+          const item = `<li class="message ${
+            isSelf ? "self" : ""
+          }"><p>${msg}</p>
+          <div class="meta">
+            <small class="username">${username}</small>
+            <small class="timestamp">${created_at}</small>
+            </div>
+         </li>`;
+          messages.insertAdjacentHTML("beforeend", item);
+          socket.auth.serverOffset = serverOffset;
+        },
+      );
+      
+      socket.on("user notification", (msg) => {
+        const item = `<li class="notification"><p>${msg}</p></li>`;
+        messages.insertAdjacentHTML("beforeend", item);
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        if (input.value) {
+          socket.emit("message sent", input.value, username);
+          input.value = "";
+        }
+      });
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Nerea's chat</h1>
+    <section id="chat">
+      <ol id="messages" />
+      <form id="form">
+        <input
+          type="text"
+          name="message"
+          id="input"
+          placeholder="Type your message"
+          autocomplete="off"
+        />
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </body>
+</html>
