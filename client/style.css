@@ -11,6 +11,7 @@
   --title-bottom-color: rgba(4, 203, 84, 1) 100%;
   --notification-background: rgba(3, 209, 182, 0.09);
   --notification-color: rgba(2, 190, 165, 1);
+  --day-separator-color: #444;
   --msg-accent-background: #eee;
   --msg-self-background: #d1ffe7;
   --msg-small-color: #666;
@@ -25,6 +26,7 @@
     --title-bottom-color: rgba(0, 166, 66, 1) 100%;
     --notification-background: rgba(3, 195, 209, 0.09);
     --notification-color: rgba(3, 195, 209, 1);
+    --day-separator-color: #bbb;
     --msg-accent-background: #000;
     --msg-self-background: rgba(0, 255, 166, 0.14);
     --msg-small-color: #999;
@@ -123,6 +125,13 @@ p {
   text-align: center;
   font-style: italic;
   padding: 0.5rem;
+}
+
+#messages > li.day-separator {
+  color: var(--day-separator-color);
+  text-align: center;
+  padding: 0.75rem;
+  font-size: 1.1rem;
 }
 
 #form {

@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nerea's Real-Time Chat Server</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
     <script type="module">
       import { io } from "https://cdn.socket.io/4.6.1/socket.io.esm.min.js";
 
@@ -31,23 +32,48 @@
       const input = document.getElementById("input");
       const messages = document.getElementById("messages");
 
+      let lastdateShown = null;
+
       socket.on(
         "message sent",
         (id, msg, username, created_at, serverOffset) => {
           const isSelf = username === socket.auth.username;
+
+          const date = new Date(created_at);
+          const messageDay = date.toString().slice(0, 10);
+
+          if (lastdateShown !== messageDay) {
+            lastdateShown = messageDay;
+
+            const formattedDay = date.toLocaleString("en-UK", {
+              day: "2-digit",
+              month: "2-digit",
+              year: "numeric",
+            });
+
+            const daySeparator = `<li class="day-separator"><p>${formattedDay}</p></li>`;
+            messages.insertAdjacentHTML("beforeend", daySeparator);
+          }
+
+          const formattedTime = date.toLocaleString("en-UK", {
+            hour: "numeric",
+            minute: "numeric",
+            hour12: false,
+          });
+
           const item = `<li class="message ${
             isSelf ? "self" : ""
           }"><p>${msg}</p>
           <div class="meta">
             <small class="username">${username}</small>
-            <small class="timestamp">${created_at}</small>
+            <small class="timestamp">${formattedTime}</small>
             </div>
          </li>`;
           messages.insertAdjacentHTML("beforeend", item);
           socket.auth.serverOffset = serverOffset;
         },
       );
-      
+
       socket.on("user notification", (msg) => {
         const item = `<li class="notification"><p>${msg}</p></li>`;
         messages.insertAdjacentHTML("beforeend", item);
